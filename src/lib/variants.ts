@@ -35,15 +35,9 @@ export const tagVariants = cva(
         sm: 'px-2 py-1 font-medium',
         /** Skill chips — a deliberate step up, they carry the section. */
         md: 'inline-flex h-[var(--chip-height)] items-center px-4 font-medium',
-        /** Actionable pills, e.g. the sheet's "Live site" / "Repo" links. */
-        lg: 'px-4 py-2 font-medium',
-      },
-      interactive: {
-        true: 'transition-colors hover:border-cyan hover:text-cyan',
-        false: '',
       },
     },
-    defaultVariants: { size: 'sm', interactive: false },
+    defaultVariants: { size: 'sm' },
   }
 );
 
