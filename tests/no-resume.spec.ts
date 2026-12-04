@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 /**
  * The résumé PDF was removed from the repo and purged from git history, so the
- * repo can go public without publishing contact details permanently. These
+ * public repo does not publish contact details permanently. These
  * guard the two ways it could come back: an asset committed again, or a link
  * to one reintroduced in the markup.
  *
