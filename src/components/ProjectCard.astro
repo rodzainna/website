@@ -2,6 +2,8 @@
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Tag from '@/components/Tag.astro';
+import { cn } from '@/lib/utils';
+import { buttonVariants } from '@/lib/variants';
 
 type Props = {
   project: CollectionEntry<'projects'>;
@@ -53,10 +55,14 @@ const coverClass = coverFit === 'contain' ? 'object-contain p-6' : 'object-cover
       {tags.map((tag: string) => <Tag>{tag}</Tag>)}
     </div>
 
+    {/* Looks like a button, but the card's own button is the control. */}
     <span
-      class="mt-2 self-start eyebrow text-cyan uppercase"
+      class={cn(
+        buttonVariants({ variant: 'secondary', size: 'sm' }),
+        'mt-2 gap-1.5 self-start'
+      )}
     >
-      View details{' '}
+      View details
       <span
         class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1"
         aria-hidden="true">→</span
