@@ -124,6 +124,17 @@ export type ExperienceEntry = {
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
+    dates: 'Aug 2026 — Present',
+    role: 'Senior Full-Stack Developer',
+    company: 'Independent product work — Remote',
+    achievements: [
+      "Shipped a live Philippine income tax calculator (React, TypeScript, Vite, Tailwind CSS) whose tax engine is checked against the BIR's own form calculations and backed by 1,100+ automated tests. Every figure is computed in the browser, so no personal data leaves the device.",
+      'Built and deployed ws-chat, a real-time chat platform with a hand-written WebSocket layer and a GraphQL API (TypeScript, PostgreSQL, Prisma), featuring role-based access, rotating refresh tokens, per-user rate limiting and integration tests against real Postgres in CI.',
+      'Built a Shopify app for perishable stock (React Router, Polaris, Admin GraphQL API, Prisma) that uses up the oldest batches first when orders ship, through signature-verified, retry-safe webhooks, backed by 666 tests. Also built a single-product Online Store 2.0 theme aimed at Shopify Theme Store standards.',
+      'Run every project like a production team codebase: small squash-merged pull requests, required CI checks, Conventional Commits, and automated dependency and security updates.',
+    ],
+  },
+  {
     dates: 'Aug 2024 — Jul 2026',
     role: 'Senior Full-Stack Developer',
     company: 'VetEngage — Dallas, TX',
