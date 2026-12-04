@@ -3,11 +3,28 @@ import type { HTMLAttributes } from 'astro/types';
 import { cn } from '@/lib/utils';
 import { buttonVariants, type ButtonVariants } from '@/lib/variants';
 
-type Props = HTMLAttributes<'a'> & ButtonVariants;
+type Props = HTMLAttributes<'a'> &
+  ButtonVariants & {
+    /** Adds a trailing arrow that nudges right on hover, like the cards' "View details". */
+    arrow?: boolean;
+  };
 
-const { variant, class: className, ...rest } = Astro.props;
+const { variant, size, arrow, class: className, ...rest } = Astro.props;
 ---
 
-<a class={cn(buttonVariants({ variant }), className)} {...rest}>
+<a
+  class={cn(buttonVariants({ variant, size }), arrow && 'group/button gap-1.5', className)}
+  {...rest}
+>
   <slot />
+  {
+    arrow && (
+      <span
+        class="inline-block transition-transform duration-200 ease-out group-hover/button:translate-x-1"
+        aria-hidden="true"
+      >
+        →
+      </span>
+    )
+  }
 </a>
