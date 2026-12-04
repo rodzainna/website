@@ -124,6 +124,17 @@ export type ExperienceEntry = {
 
 export const EXPERIENCE: ExperienceEntry[] = [
   {
+    dates: 'Aug 2026 — Present',
+    role: 'Senior Full-Stack Developer',
+    company: 'Independent product work — Remote',
+    achievements: [
+      "Shipped a live Philippine income tax calculator (React, TypeScript, Vite, Tailwind CSS) whose tax engine is checked against the BIR's own form calculations and backed by 1,100+ automated tests. Every figure is computed in the browser, so no personal data leaves the device.",
+      'Built and deployed ws-chat, a real-time chat platform with a hand-written WebSocket layer and a GraphQL API (TypeScript, PostgreSQL, Prisma), featuring role-based access, rotating refresh tokens, per-user rate limiting and integration tests against real Postgres in CI.',
+      'Built a Shopify app for perishable stock (React Router, Polaris, Admin GraphQL API, Prisma) that uses up the oldest batches first when orders ship, through signature-verified, retry-safe webhooks, backed by 666 tests. Also built a single-product Online Store 2.0 theme aimed at Shopify Theme Store standards.',
+      'Run every project like a production team codebase: small squash-merged pull requests, required CI checks, Conventional Commits, and automated dependency and security updates.',
+    ],
+  },
+  {
     dates: 'Aug 2024 — Jul 2026',
     role: 'Senior Full-Stack Developer',
     company: 'VetEngage — Dallas, TX',
@@ -155,23 +166,16 @@ export const EXPERIENCE: ExperienceEntry[] = [
     ],
   },
   {
-    dates: 'Jan 2017 — Jun 2021',
-    role: 'Mid-Level Full-Stack Developer (WordPress & Shopify)',
+    dates: 'Jun 2016 — Jun 2021',
+    role: 'Full-Stack Developer (WordPress & Shopify)',
     company: 'Mesasix — Dallas, TX',
     achievements: [
-      'Configured, updated, and maintained themes for client Shopify storefronts, including Joanna Czech and Dr. Flora Kim, alongside ongoing WordPress work for US and UAE commercial, nonprofit, and government clients.',
-      'Built and supported multilingual WordPress Multisite platforms with English and Arabic localization, including right-to-left (RTL) and left-to-right (LTR) layouts.',
-      "Contributed to large UAE government web platforms, including the Ministry of State for Federal National Council Affairs (MFNCA) and the Ministry of Culture and Knowledge Development (MCKD), including MCKD's network of subsites.",
-      'Delivered WordPress sites for clients including twofour54, Jarvis Analytics, Jarvis University, Ears Texas, and We Thrive ABA.',
-    ],
-  },
-  {
-    dates: 'Jun 2016 — Dec 2016',
-    role: 'Junior Full-Stack Developer',
-    company: 'Mesasix — Dallas, TX',
-    achievements: [
-      'Contributed to the MVP launch of Mesasix Timetracker, a Slack-native time-tracking application, using Laravel, PHP, jQuery, HTML, and CSS.',
-      'Helped build the application core to handle webhook triggers and third-party platform data.',
+      'Maintained complex WordPress Multisite networks and assisted with initial setup, theme configurations, and basic updates for Shopify storefronts.',
+      'Contributed to high-traffic platforms for US and UAE government entities, including the Ministry of State for Federal National Council Affairs and the Ministry of Culture and Knowledge Development.',
+      'Built multilingual English and Arabic platforms with RTL and LTR layouts.',
+      'Delivered web solutions for clients including twofour54, Jarvis Analytics, and We Thrive ABA.',
+      'Contributed to the MVP launch of Mesasix Timetracker using PHP (Laravel), jQuery, HTML, and CSS.',
+      'Helped build third-party API and webhook handling, and connected responsive UI components to backend logic.',
     ],
   },
 ];
