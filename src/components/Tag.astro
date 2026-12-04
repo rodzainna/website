@@ -5,9 +5,9 @@ import { tagVariants, type TagVariants } from '@/lib/variants';
 
 type Props = HTMLAttributes<'span'> & TagVariants;
 
-const { size, interactive, class: className, ...rest } = Astro.props;
+const { size, class: className, ...rest } = Astro.props;
 ---
 
-<span class={cn(tagVariants({ size, interactive }), className)} {...rest}>
+<span class={cn(tagVariants({ size }), className)} {...rest}>
   <slot />
 </span>
