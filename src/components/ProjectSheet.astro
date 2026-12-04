@@ -67,7 +67,7 @@ const titleId = `${sheetId}-title`;
         (link || repo) && (
           <div class="flex flex-wrap gap-2 pt-1">
             {link && (
-              <Button href={link} target="_blank" rel="noopener noreferrer" size="sm" arrow>
+              <Button href={link} external size="sm" arrow>
                 Live site
               </Button>
             )}
@@ -75,8 +75,7 @@ const titleId = `${sheetId}-title`;
             {repo && (
               <Button
                 href={repo}
-                target="_blank"
-                rel="noopener noreferrer"
+                external
                 variant={link ? 'secondary' : 'primary'}
                 size="sm"
                 arrow

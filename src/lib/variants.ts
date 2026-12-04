@@ -7,7 +7,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
  */
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-lg text-sm font-medium transition-colors',
+  'inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors',
   {
     variants: {
       variant: {
