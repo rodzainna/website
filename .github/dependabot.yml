@@ -1,0 +1,48 @@
+version: 2
+
+updates:
+  # Minor and patch updates come in one weekly pull request. Majors get their own, shared by
+  # packages that must move together. TypeScript is always separate: its minors can break types.
+  # A new version waits a week. Security updates do not.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      # Astro majors usually need matching integration majors.
+      astro:
+        patterns: [astro, '@astrojs/*']
+        update-types: [major]
+      tailwind:
+        patterns: [tailwindcss, '@tailwindcss/*']
+        update-types: [major]
+      dependencies:
+        patterns: ['*']
+        exclude-patterns: [typescript]
+        update-types: [minor, patch]
+    ignore:
+      # @astrojs/check supports TypeScript 5 and 6 only. Remove this once it supports 7.
+      # Ignore rules also block security updates, which a compile-time tool rarely needs.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
+    commit-message:
+      prefix: chore
+      include: scope
+
+  # The workflow pins actions to commit SHAs, so this keeps them current. Majors get their own PR.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ['*']
+        update-types: [minor, patch]
+    commit-message:
+      prefix: ci
