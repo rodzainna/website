@@ -125,14 +125,15 @@ archives keep their own copies. It was purged from history with `git
 filter-repo` and force-pushed; the repo was private throughout, so nothing was
 ever published.
 
-Two things that purge does **not** cover, and that matter before going public:
+Two things the purge did **not** cover, which mattered once the repo went public:
 
 - **GitHub keeps unreachable objects** until its own garbage collection runs.
   Until then a blob can still be fetched by its exact SHA. Ask GitHub Support to
   run `gc` on the repository if that window matters.
 - **Vercel keeps previous deployments**, each on its own URL, built from the
-  pre-purge tree. Those still serve the old file. Delete the old deployments, or
-  enable deployment protection, before flipping visibility.
+  pre-purge tree. Checked 2026-12-04: no deployment serves the old path without
+  a Vercel login. Keep deployment protection on for preview and older
+  deployments.
 
 To offer a résumé again, host it outside the repo and link out, or commit a
 version carrying only an email address — never a phone number or street address,
@@ -192,11 +193,11 @@ rail) and the reader (the no-flash loader in `BaseLayout`), so a hand-edited
 ## Verification
 
 CI runs `pnpm check` (fails on hints, not just errors) and `pnpm test` on every
-pull request — **pull requests only**, since this is a private repo with metered
-Actions minutes and running on pushes to main meant every merge re-ran the
-checks the PR had just passed. There is no separate `pnpm build` step either:
-Playwright's `webServer` builds before it serves, so a standalone build compiled
-the site twice per run. A broken build still fails the test job.
+pull request — **pull requests only**, since running on pushes to main meant
+every merge re-ran the checks the PR had just passed. There is no separate
+`pnpm build` step either: Playwright's `webServer` builds before it serves, so a
+standalone build compiled the site twice per run. A broken build still fails the
+test job.
 
 Tests are Playwright, in `tests/`, against the **built** output rather than the
 dev server — the dev server can serve stale CSS, and `dist/` is what ships. Two

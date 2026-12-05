@@ -1,8 +1,7 @@
 name: CI
 
-# Pull requests only. This is a private repo, so Actions minutes are metered;
-# running on pushes to main as well meant every merge burned a second run of
-# the checks the PR had already passed.
+# Pull requests only. Running on pushes to main as well meant every merge
+# re-ran the checks the PR had already passed.
 on:
   pull_request:
 
