@@ -1,13 +1,26 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
+import Arrow from '@/components/Arrow.astro';
 import { cn } from '@/lib/utils';
 import { buttonVariants, type ButtonVariants } from '@/lib/variants';
 
-type Props = HTMLAttributes<'a'> & ButtonVariants;
+type Props = HTMLAttributes<'a'> &
+  ButtonVariants & {
+    /** Adds a trailing arrow that nudges right on hover. */
+    arrow?: boolean;
+    /** Opens in a new tab, with the rel that keeps the opener safe. */
+    external?: boolean;
+  };
 
-const { variant, class: className, ...rest } = Astro.props;
+const { variant, size, arrow, external, class: className, ...rest } = Astro.props;
+const newTab = external ? { target: '_blank', rel: 'noopener noreferrer' } : {};
 ---
 
-<a class={cn(buttonVariants({ variant }), className)} {...rest}>
+<a
+  class={cn(buttonVariants({ variant, size }), arrow && 'group/button', className)}
+  {...newTab}
+  {...rest}
+>
   <slot />
+  {arrow && <Arrow trigger="button" />}
 </a>

@@ -1,0 +1,19 @@
+---
+type Props = {
+  /** What hovering moves the arrow: the whole project card, or the button it sits in. */
+  trigger: 'card' | 'button';
+};
+
+const { trigger } = Astro.props;
+
+// Full class strings, so Tailwind can find them in the source.
+const nudge = {
+  card: 'group-hover:translate-x-1',
+  button: 'group-hover/button:translate-x-1',
+}[trigger];
+---
+
+<span
+  class:list={['inline-block transition-transform duration-200 ease-out', nudge]}
+  aria-hidden="true">→</span
+>

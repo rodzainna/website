@@ -7,20 +7,25 @@ import { cva, type VariantProps } from 'class-variance-authority';
  */
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center rounded-lg px-6 py-3.5 text-sm font-medium transition-colors',
+  'inline-flex items-center justify-center gap-1.5 rounded-lg text-sm font-medium transition-colors',
   {
     variants: {
       variant: {
         /** The one primary CTA treatment, on any surface. */
         primary: 'bg-cyan text-white hover:bg-cyan-hover dark:text-surface-on-dark',
-        secondary:
-          'border border-border bg-background text-foreground hover:border-cyan hover:text-cyan',
+        /** Teal at rest, so hover changes the fill. */
+        secondary: 'border border-cyan bg-background text-cyan hover:bg-muted',
         /** For the always-dark surfaces, where theme-aware tokens can't reach. */
         'secondary-on-dark':
           'border border-border-on-dark text-foreground-on-dark hover:border-cyan-on-dark hover:text-cyan-on-dark',
       },
+      size: {
+        default: 'px-6 py-3.5',
+        /** Smaller actions: the project cards' label and the sheet's links. */
+        sm: 'px-3 py-1.5',
+      },
     },
-    defaultVariants: { variant: 'primary' },
+    defaultVariants: { variant: 'primary', size: 'default' },
   }
 );
 
