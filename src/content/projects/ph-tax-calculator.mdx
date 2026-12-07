@@ -1,0 +1,23 @@
+---
+title: PH Tax Calculator
+kicker: PERSONAL PROJECT
+description: Philippine take-home pay and income tax estimates for employees, the self-employed and mixed income, worked out entirely in the browser.
+tags: [React, TypeScript, Vite, Tailwind CSS, Vitest]
+link: https://ph-tax-calculator.rodzainna.com
+repo: https://github.com/rodzainna/ph-tax-calculator
+cover: ./ph-tax-calculator-cover.webp
+date: 2026-11-27
+draft: false
+---
+
+A **React** app that estimates Philippine take-home pay and annual income tax. Nothing typed into it is saved or sent anywhere: every figure is computed in the browser.
+
+## What I built
+
+- A Monthly page that turns a salary or business income into a payslip estimate, with SSS, PhilHealth and Pag-IBIG contributions, tax, and monthly and annual views (plus a cutoff view for employees).
+- An Annual page for the full year across several employers and business income, with the 13th-month ceiling, de minimis benefits, tax withheld and credits.
+- The 8% option and graduated rates for business income, with the 40% standard deduction or itemized expenses. The annual figures follow the BIR's eBIRForms, whole-peso rounding included.
+- A tax engine in plain **TypeScript** with no UI, and the rules kept as data by year, each naming its source and whether it is confirmed. An About page shows them.
+- A floating calculator that can be moved and resized by mouse or keyboard.
+- Analytics that load only after a visitor accepts, and record that an estimate was made, never the figures.
+- 1,100+ **Vitest** tests, and pull requests that merge only after CI passes, with Dependabot keeping dependencies current.
