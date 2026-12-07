@@ -35,6 +35,8 @@ jobs:
       # something new — a lockfile that only works locally is a broken build.
       - run: pnpm install --frozen-lockfile
 
+      - run: pnpm format:check
+
       # `pnpm check` carries --minimumFailingSeverity hint, so this fails on
       # deprecation hints too, while they are still one-line fixes. Same script
       # as local development runs — CI shouldn't enforce a bar you can't

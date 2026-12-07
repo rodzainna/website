@@ -21,20 +21,18 @@ const rendered = await Promise.all(
     <p class="mb-8 text-base text-muted-foreground">A few things I've built and shipped.</p>
 
     {/* gap-px over a bg-border container draws every divider — no per-cell math. */}
-    <div
-      class="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 md:grid-cols-3"
-    >
-      {rendered.map(({ project, sheetId }) => <ProjectCard project={project} sheetId={sheetId} />)}
+    <div class="grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 md:grid-cols-3">
+      {rendered.map(({ project, sheetId }) => (
+        <ProjectCard project={project} sheetId={sheetId} />
+      ))}
     </div>
   </div>
 
-  {
-    rendered.map(({ project, Content, sheetId }) => (
-      <ProjectSheet project={project} sheetId={sheetId}>
-        <Content />
-      </ProjectSheet>
-    ))
-  }
+  {rendered.map(({ project, Content, sheetId }) => (
+    <ProjectSheet project={project} sheetId={sheetId}>
+      <Content />
+    </ProjectSheet>
+  ))}
 </section>
 
 <script>

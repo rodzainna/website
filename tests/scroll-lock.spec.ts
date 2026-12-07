@@ -73,9 +73,7 @@ test.describe('scroll lock', () => {
     expect(await rightEdge(page, '#back-to-top-rail')).toBe(closed.backToTop);
   });
 
-  test('the trigger records the scrollbar width it is compensating for', async ({
-    page,
-  }) => {
+  test('the trigger records the scrollbar width it is compensating for', async ({ page }) => {
     await page.goto('/');
     const width = await scrollbarWidth(page);
 
@@ -112,10 +110,7 @@ test.describe('scroll lock', () => {
         bodyWidth: +document.body.getBoundingClientRect().width.toFixed(2),
         innerWidth: window.innerWidth,
         dialogRight: +dialog.getBoundingClientRect().right.toFixed(2),
-        railRight: +document
-          .querySelector('#a11y-rail')!
-          .getBoundingClientRect()
-          .right.toFixed(2),
+        railRight: +document.querySelector('#a11y-rail')!.getBoundingClientRect().right.toFixed(2),
       };
     }, FORCED);
 
@@ -130,9 +125,7 @@ test.describe('scroll lock', () => {
     await sheet.evaluate((d: HTMLDialogElement) => d.close());
   });
 
-  test('background cannot be scrolled by the user while a sheet is open', async ({
-    page,
-  }) => {
+  test('background cannot be scrolled by the user while a sheet is open', async ({ page }) => {
     await page.goto('/');
     const sheet = await openFirstSheet(page);
 
@@ -168,8 +161,7 @@ test.describe('scroll lock', () => {
     // where backdrop is exposed, so on mobile this is the assertion that would
     // actually fail if the lock were removed.
     await page.goto('/');
-    const overflow = () =>
-      page.evaluate(() => getComputedStyle(document.documentElement).overflow);
+    const overflow = () => page.evaluate(() => getComputedStyle(document.documentElement).overflow);
 
     expect(await overflow()).not.toBe('hidden');
 

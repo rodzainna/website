@@ -52,10 +52,11 @@ test.describe('availability pill', () => {
     await page.goto('/');
     // The dot was the token's only consumer; this catches it being
     // reintroduced by accident rather than by decision.
-    const users = await page.evaluate(() =>
-      [...document.querySelectorAll('*')].filter((el) =>
-        /(^|\s)(bg|text|border)-success(\s|$)/.test(el.className?.toString?.() ?? '')
-      ).length
+    const users = await page.evaluate(
+      () =>
+        [...document.querySelectorAll('*')].filter((el) =>
+          /(^|\s)(bg|text|border)-success(\s|$)/.test(el.className?.toString?.() ?? '')
+        ).length
     );
     expect(users).toBe(0);
   });

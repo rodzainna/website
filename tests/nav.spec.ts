@@ -49,10 +49,7 @@ test.describe('navigation', () => {
     await expect(page.locator('header a[href="/"]')).toHaveAttribute('aria-current', 'page');
 
     await page.goto('/privacy');
-    await expect(page.locator('header a[href="/"]')).not.toHaveAttribute(
-      'aria-current',
-      'page'
-    );
+    await expect(page.locator('header a[href="/"]')).not.toHaveAttribute('aria-current', 'page');
   });
 });
 

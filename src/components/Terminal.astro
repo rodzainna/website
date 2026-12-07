@@ -28,13 +28,11 @@ const { lines, title = 'zsh', class: className } = Astro.props;
     <span class="ml-2 font-mono text-xs text-muted-foreground-on-dark">{title}</span>
   </div>
   <div class="space-y-3 px-5 py-5 font-mono text-xs leading-relaxed">
-    {
-      lines.map((line) => (
-        <div>
-          <p class="text-cyan-on-dark">{line.prompt}</p>
-          <p class="text-foreground-on-dark">{line.output}</p>
-        </div>
-      ))
-    }
+    {lines.map((line) => (
+      <div>
+        <p class="text-cyan-on-dark">{line.prompt}</p>
+        <p class="text-foreground-on-dark">{line.output}</p>
+      </div>
+    ))}
   </div>
 </div>

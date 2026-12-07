@@ -39,10 +39,12 @@ pnpm dev          # http://localhost:4321
 | `pnpm build` | Build to `dist/` |
 | `pnpm preview` | Serve the built output |
 | `pnpm check` | `astro check` — fails on errors, warnings *and* hints |
+| `pnpm format` | Format with Prettier (`pnpm format:check` only checks) |
 | `pnpm test` | Playwright, against the built output |
 | `pnpm test:ui` | Playwright in watch/inspect mode |
 
-CI runs `pnpm check` and `pnpm test` on every pull request.
+CI runs `pnpm format:check`, `pnpm check` and `pnpm test` on every pull request. Commits are
+checked against Conventional Commits.
 
 > **First run:** `pnpm exec playwright install chromium`.
 

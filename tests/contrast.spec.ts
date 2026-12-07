@@ -30,10 +30,13 @@ for (const theme of ['light', 'dark'] as const) {
       document.documentElement.classList.toggle('dark', t === 'dark');
     }, theme);
 
-    const tokens = await page.evaluate((names) => {
-      const cs = getComputedStyle(document.documentElement);
-      return Object.fromEntries(names.map((n) => [n, cs.getPropertyValue(n).trim()]));
-    }, PAIRS.flat() as unknown as string[]);
+    const tokens = await page.evaluate(
+      (names) => {
+        const cs = getComputedStyle(document.documentElement);
+        return Object.fromEntries(names.map((n) => [n, cs.getPropertyValue(n).trim()]));
+      },
+      PAIRS.flat() as unknown as string[]
+    );
 
     const failures: string[] = [];
     for (const [fg, bg] of PAIRS) {
@@ -43,9 +46,7 @@ for (const theme of ['light', 'dark'] as const) {
       }
     }
 
-    expect(failures, `contrast failures in ${theme} theme:\n${failures.join('\n')}`).toEqual(
-      []
-    );
+    expect(failures, `contrast failures in ${theme} theme:\n${failures.join('\n')}`).toEqual([]);
   });
 }
 

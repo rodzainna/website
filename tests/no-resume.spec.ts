@@ -21,9 +21,7 @@ test.describe('no résumé in the build', () => {
   });
 
   test('nothing is served at the old résumé path', async ({ page }) => {
-    const res = await page.request.get(
-      '/resume-rodzainna-hamisain-senior-fullstack-developer.pdf'
-    );
+    const res = await page.request.get('/resume-rodzainna-hamisain-senior-fullstack-developer.pdf');
     expect(res.status()).toBe(404);
   });
 

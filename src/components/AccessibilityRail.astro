@@ -41,15 +41,17 @@ const icon = {
     </svg>
   </button>
 
-  <div id="a11y-panel" class="hidden flex-col gap-2 data-[open=true]:flex sm:flex" data-open="false">
+  <div
+    id="a11y-panel"
+    class="hidden flex-col gap-2 data-[open=true]:flex sm:flex"
+    data-open="false"
+  >
     {/* Each icon shows the mode the button switches TO. Driven purely by the
         `.dark` class so there's no first-paint flash of the wrong icon. */}
     <RailButton id="a11y-theme" label="Switch to dark mode">
       <svg class="a11y-icon-sun hidden dark:block" {...icon}>
         <circle cx="12" cy="12" r="4"></circle>
-        <path
-          d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"
-        ></path>
+        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
       </svg>
       <svg class="a11y-icon-moon dark:hidden" {...icon}>
         <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
@@ -121,9 +123,7 @@ const icon = {
     syncToggleIcon(isOpen);
   }
 
-  toggleButton?.addEventListener('click', () =>
-    setPanelOpen(panel?.dataset.open !== 'true')
-  );
+  toggleButton?.addEventListener('click', () => setPanelOpen(panel?.dataset.open !== 'true'));
 
   // The panel is a mobile-only popup (CSS forces it open from `sm` up), so it
   // should be dismissible the same way any popup is.
@@ -148,9 +148,7 @@ const icon = {
 
   /** The icons swap via CSS; only the accessible name needs updating here. */
   function syncThemeLabel() {
-    const label = root.classList.contains('dark')
-      ? 'Switch to light mode'
-      : 'Switch to dark mode';
+    const label = root.classList.contains('dark') ? 'Switch to light mode' : 'Switch to dark mode';
     themeButton?.setAttribute('aria-label', label);
     if (themeTip) themeTip.textContent = label;
   }

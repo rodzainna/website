@@ -9,8 +9,7 @@ import { test, expect } from '@playwright/test';
  * a bounding-box assertion would have passed against the broken `zoom`
  * implementation, because Chrome scales getBoundingClientRect by the zoom.
  */
-const rootFontSize = () =>
-  parseFloat(getComputedStyle(document.documentElement).fontSize);
+const rootFontSize = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 
 test.describe('text scaling', () => {
   test.beforeEach(async ({ page }) => {
@@ -22,9 +21,7 @@ test.describe('text scaling', () => {
     if (await toggle.isVisible()) await toggle.click();
   });
 
-  test('increasing changes the computed font size, not just the painted size', async ({
-    page,
-  }) => {
+  test('increasing changes the computed font size, not just the painted size', async ({ page }) => {
     const before = await page.evaluate(rootFontSize);
     const h1Before = await page.evaluate(
       () => getComputedStyle(document.querySelector('h1')!).fontSize
