@@ -22,15 +22,13 @@ test.describe('theme toggle', () => {
   });
 
   test('toggles the class and records the choice', async ({ page }) => {
-    const before = await page.evaluate(() =>
-      document.documentElement.classList.contains('dark')
-    );
+    const before = await page.evaluate(() => document.documentElement.classList.contains('dark'));
 
     await page.locator('#a11y-theme').click();
 
-    expect(
-      await page.evaluate(() => document.documentElement.classList.contains('dark'))
-    ).toBe(!before);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
+      !before
+    );
     expect(await page.evaluate(() => localStorage.getItem('theme'))).toBe(
       before ? 'light' : 'dark'
     );
@@ -38,26 +36,20 @@ test.describe('theme toggle', () => {
 
   test('survives reload, applied before first paint', async ({ page }) => {
     await page.locator('#a11y-theme').click();
-    const chosen = await page.evaluate(() =>
-      document.documentElement.classList.contains('dark')
-    );
+    const chosen = await page.evaluate(() => document.documentElement.classList.contains('dark'));
 
     await page.reload();
 
     // Read immediately after load: the inline loader runs in <head>, so the
     // class is already correct rather than being added by the rail's script.
-    expect(
-      await page.evaluate(() => document.documentElement.classList.contains('dark'))
-    ).toBe(chosen);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
+      chosen
+    );
   });
 
-  test('the accessible name says what the button will do, not what is on', async ({
-    page,
-  }) => {
+  test('the accessible name says what the button will do, not what is on', async ({ page }) => {
     const button = page.locator('#a11y-theme');
-    const isDark = await page.evaluate(() =>
-      document.documentElement.classList.contains('dark')
-    );
+    const isDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
 
     await expect(button).toHaveAttribute(
       'aria-label',
@@ -77,9 +69,9 @@ test.describe('theme toggle', () => {
     const page = await context.newPage();
     await page.goto('/');
 
-    expect(
-      await page.evaluate(() => document.documentElement.classList.contains('dark'))
-    ).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.classList.contains('dark'))).toBe(
+      true
+    );
 
     await context.close();
   });

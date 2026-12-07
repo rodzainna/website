@@ -14,9 +14,7 @@ import { openFirstSheet } from './helpers';
 async function tokenColor(page: Page, token: string) {
   return page.evaluate((name) => {
     const probe = document.createElement('span');
-    probe.style.color = getComputedStyle(document.documentElement)
-      .getPropertyValue(name)
-      .trim();
+    probe.style.color = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
     document.body.appendChild(probe);
     const out = getComputedStyle(probe).color;
     probe.remove();
@@ -108,7 +106,6 @@ test.describe('hover states', () => {
     const button = page.getByRole('link', { name: 'View projects' });
     await expectHoverColor(button, 'color', dark);
   });
-
 });
 
 test.describe('hover consistency', () => {

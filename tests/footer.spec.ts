@@ -22,9 +22,7 @@ test.describe('footer', () => {
     });
   }
 
-  test('icon-only links carry an accessible name that flags the new tab', async ({
-    page,
-  }) => {
+  test('icon-only links carry an accessible name that flags the new tab', async ({ page }) => {
     await page.goto('/');
     for (const { label } of SOCIALS) {
       await expect(page.getByRole('link', { name: `${label} (opens in a new tab)` })).toHaveCount(

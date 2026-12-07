@@ -14,24 +14,20 @@ import AvailabilityPill from '@/components/AvailabilityPill.astro';
     </a>
 
     <nav class="hidden items-center gap-8 md:flex">
-      {
-        NAV_LINKS.map(({ href, label }) => (
-          <a
-            href={href}
-            class="text-sm font-medium text-foreground transition-colors hover:text-cyan"
-          >
-            {label}
-          </a>
-        ))
-      }
+      {NAV_LINKS.map(({ href, label }) => (
+        <a
+          href={href}
+          class="text-sm font-medium text-foreground transition-colors hover:text-cyan"
+        >
+          {label}
+        </a>
+      ))}
     </nav>
 
     <AvailabilityPill class="hidden md:flex" />
 
     <details id="mobile-nav" class="relative md:hidden">
-      <summary
-        class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-border [&::-webkit-details-marker]:hidden"
-      >
+      <summary class="flex h-9 w-9 cursor-pointer list-none items-center justify-center rounded-lg border border-border [&::-webkit-details-marker]:hidden">
         <span class="sr-only">Open menu</span>
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -49,19 +45,15 @@ import AvailabilityPill from '@/components/AvailabilityPill.astro';
           <line x1="4" y1="18" x2="20" y2="18"></line>
         </svg>
       </summary>
-      <nav
-        class="absolute top-full right-0 z-20 mt-2 flex w-48 flex-col gap-1 rounded-lg border border-border bg-background p-2 shadow-lg"
-      >
-        {
-          NAV_LINKS.map(({ href, label }) => (
-            <a
-              href={href}
-              class="rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-cyan"
-            >
-              {label}
-            </a>
-          ))
-        }
+      <nav class="absolute top-full right-0 z-20 mt-2 flex w-48 flex-col gap-1 rounded-lg border border-border bg-background p-2 shadow-lg">
+        {NAV_LINKS.map(({ href, label }) => (
+          <a
+            href={href}
+            class="rounded-md px-3 py-2 text-sm font-medium text-foreground transition-colors hover:bg-muted hover:text-cyan"
+          >
+            {label}
+          </a>
+        ))}
         <AvailabilityPill class="mt-1 flex" />
       </nav>
     </details>

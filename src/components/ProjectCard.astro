@@ -21,39 +21,31 @@ const coverClass = coverFit === 'contain' ? 'object-contain p-6' : 'object-cover
 <article class="group relative flex flex-col gap-2 bg-background p-5">
   {/* Content is inert so the full-bleed trigger button below owns every click. */}
   <div class="pointer-events-none relative z-10 flex flex-1 flex-col gap-2">
-    <div
-      class="mb-2 flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-border bg-muted"
-    >
-      {
-        cover ? (
-          <Image
-            src={cover}
-            alt={`${title} screenshot`}
-            class:list={['h-full w-full', coverClass]}
-          />
-        ) : (
-          <span class="font-mono text-xs font-medium text-muted-foreground">{kicker}</span>
-        )
-      }
+    <div class="mb-2 flex aspect-video w-full items-center justify-center overflow-hidden rounded-lg border border-border bg-muted">
+      {cover ? (
+        <Image src={cover} alt={`${title} screenshot`} class:list={['h-full w-full', coverClass]} />
+      ) : (
+        <span class="font-mono text-xs font-medium text-muted-foreground">{kicker}</span>
+      )}
     </div>
 
     <p class="eyebrow text-cyan">{kicker}</p>
 
     <h3 class="mt-0.5 flex items-center gap-2 font-display text-lg font-bold">
       {title}
-      {
-        status && (
-          <span class="rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs font-medium tracking-wide text-muted-foreground uppercase">
-            {status}
-          </span>
-        )
-      }
+      {status && (
+        <span class="rounded-md bg-muted px-1.5 py-0.5 font-mono text-xs font-medium tracking-wide text-muted-foreground uppercase">
+          {status}
+        </span>
+      )}
     </h3>
 
     <p class="text-sm leading-relaxed text-muted-foreground">{description}</p>
 
     <div class="mt-2 flex flex-wrap gap-2">
-      {tags.map((tag: string) => <Tag>{tag}</Tag>)}
+      {tags.map((tag: string) => (
+        <Tag>{tag}</Tag>
+      ))}
     </div>
 
     {/* Looks like a button, but the card's own button is the control. */}
@@ -75,5 +67,6 @@ const coverClass = coverFit === 'contain' ? 'object-contain p-6' : 'object-cover
     aria-haspopup="dialog"
     aria-expanded="false"
     aria-controls={sheetId}
-    data-sheet-open={sheetId}></button>
+    data-sheet-open={sheetId}
+  ></button>
 </article>

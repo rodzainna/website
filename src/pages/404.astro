@@ -23,22 +23,22 @@ const lines: TerminalLine[] = [
     {/* tabindex="-1" so the skip link actually moves focus here, not just scroll */}
     <main id="main" tabindex="-1" class="flex min-h-[70vh] items-center py-10 md:py-16">
       <div class="container-page md:px-14">
-        <p class="mb-4 eyebrow text-muted-foreground">
-          // ERROR 404
-        </p>
+        <p class="mb-4 eyebrow text-muted-foreground">// ERROR 404</p>
         <h1 class="mb-4 font-display text-3xl leading-none font-bold md:text-4xl lg:text-5xl">
           Page not found
         </h1>
         <p class="mb-7 max-w-[50ch] text-base leading-relaxed text-muted-foreground">
-          The page you're looking for doesn't exist, or it moved somewhere else. Head back home
-          and pick up from there.
+          The page you're looking for doesn't exist, or it moved somewhere else. Head back home and
+          pick up from there.
         </p>
 
         <Terminal lines={lines} class="mb-8 max-w-md" />
 
         <div class="flex flex-wrap gap-3">
           <Button href="/">Back home</Button>
-          <Button variant="secondary" href="/#projects">View projects</Button>
+          <Button variant="secondary" href="/#projects">
+            View projects
+          </Button>
         </div>
       </div>
     </main>

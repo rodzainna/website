@@ -43,49 +43,43 @@ const titleId = `${sheetId}-title`;
       </button>
 
       <p class="eyebrow text-cyan">{kicker}</p>
-      <h2 id={titleId} class="pr-10 font-display text-2xl font-bold">{title}</h2>
+      <h2 id={titleId} class="pr-10 font-display text-2xl font-bold">
+        {title}
+      </h2>
 
-      {
-        cover && (
-          <div class="aspect-video w-full overflow-hidden rounded-lg border border-border bg-muted">
-            <Image
-              src={cover}
-              alt={`${title} screenshot`}
-              class:list={['h-full w-full', coverClass]}
-            />
-          </div>
-        )
-      }
+      {cover && (
+        <div class="aspect-video w-full overflow-hidden rounded-lg border border-border bg-muted">
+          <Image
+            src={cover}
+            alt={`${title} screenshot`}
+            class:list={['h-full w-full', coverClass]}
+          />
+        </div>
+      )}
 
       <p class="text-base leading-relaxed text-muted-foreground">{description}</p>
 
       <div class="flex flex-wrap gap-2">
-        {tags.map((tag: string) => <Tag>{tag}</Tag>)}
+        {tags.map((tag: string) => (
+          <Tag>{tag}</Tag>
+        ))}
       </div>
 
-      {
-        (link || repo) && (
-          <div class="flex flex-wrap gap-2 pt-1">
-            {link && (
-              <Button href={link} external size="sm" arrow>
-                Live site
-              </Button>
-            )}
-            {/* Repo is the primary action only when there is no live site. */}
-            {repo && (
-              <Button
-                href={repo}
-                external
-                variant={link ? 'secondary' : 'primary'}
-                size="sm"
-                arrow
-              >
-                Repo
-              </Button>
-            )}
-          </div>
-        )
-      }
+      {(link || repo) && (
+        <div class="flex flex-wrap gap-2 pt-1">
+          {link && (
+            <Button href={link} external size="sm" arrow>
+              Live site
+            </Button>
+          )}
+          {/* Repo is the primary action only when there is no live site. */}
+          {repo && (
+            <Button href={repo} external variant={link ? 'secondary' : 'primary'} size="sm" arrow>
+              Repo
+            </Button>
+          )}
+        </div>
+      )}
     </div>
 
     <div class="project-sheet-prose px-6 py-6">

@@ -1,10 +1,4 @@
-import {
-  SITE_TITLE,
-  SITE_TAGLINE,
-  SITE_DESCRIPTION,
-  SKILL_GROUPS,
-  SOCIALS,
-} from '@/consts';
+import { SITE_TITLE, SITE_TAGLINE, SITE_DESCRIPTION, SKILL_GROUPS, SOCIALS } from '@/consts';
 
 type PersonSchemaInput = {
   /** Absolute site URL, e.g. Astro.site */
