@@ -1,0 +1,24 @@
+---
+title: One Product Theme
+kicker: PERSONAL PROJECT
+description: An industry-agnostic Shopify theme for stores that sell one product, built to Shopify Theme Store standards.
+tags: [Shopify, Liquid, JavaScript, CSS, Vitest]
+link: https://one-product-coffee.myshopify.com
+repo: https://github.com/rodzainna/one-product-theme
+cover: ./one-product-theme-cover.webp
+date: 2026-12-02
+draft: false
+---
+
+An **Online Store 2.0** theme for stores built around a single product. Every heading, image, colour and font comes from theme settings and blocks, so the same theme suits a coffee brand, a gadget or a skincare line.
+
+The demo store is Kalayo Beans, a fictional coffee brand. Its password is `12345`, and orders aren't fulfilled.
+
+## What I built
+
+- A product page with a variant picker, price states with unit pricing, selling plans, pickup availability, a media gallery with video and 3D, and a sticky add-to-cart bar.
+- A cart drawer and cart page on the Cart AJAX API, with additions announced to screen readers.
+- Home and story sections, and every standard page: collection filters, predictive search, blog, policies, password and gift card pages.
+- Design tokens for colour, type, spacing and radius, enforced by a Stylelint guard that fails the check when a style bypasses them.
+- A small component layer of **Liquid** snippets with typed doc headers, so every page uses the same buttons, inputs and dialogs.
+- Tests at three levels: logic in Node, browser tests in Chromium, Firefox and WebKit, and store tests that render real Liquid against a Shopify test store.
