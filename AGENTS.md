@@ -53,11 +53,14 @@ every project image broken, which looks like a code bug and isn't — `node -e
 
 ## CI and tests
 
-`pnpm check` and `pnpm test` run on **pull requests only**, so a merge doesn't
+`pnpm format:check`, `pnpm check` and `pnpm test` run on **pull requests only**, so a merge doesn't
 re-run checks the PR already passed. Playwright's `webServer` builds before
 serving, so there's no separate build step; a broken build still fails the test
 job. `pnpm check` fails on hints as well as errors, so deprecations get fixed
 while they're one-liners.
+
+A pre-commit hook formats staged files with Prettier, and a commit-msg hook checks
+Conventional Commits. `pnpm format` formats everything.
 
 **Never commit a résumé PDF.** `public/resume*.pdf` is gitignored and
 `tests/no-resume.spec.ts` guards it. See SPEC.md § Résumé for why history, not

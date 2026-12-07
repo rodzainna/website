@@ -192,7 +192,7 @@ rail) and the reader (the no-flash loader in `BaseLayout`), so a hand-edited
 
 ## Verification
 
-CI runs `pnpm check` (fails on hints, not just errors) and `pnpm test` on every
+CI runs `pnpm format:check`, `pnpm check` (fails on hints, not just errors) and `pnpm test` on every
 pull request — **pull requests only**, since running on pushes to main meant
 every merge re-ran the checks the PR had just passed. There is no separate
 `pnpm build` step either: Playwright's `webServer` builds before it serves, so a
