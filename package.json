@@ -9,6 +9,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check --minimumFailingSeverity hint",
+    "lint": "oxlint --deny-warnings",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "playwright test",
@@ -41,12 +42,17 @@
     "@tailwindcss/vite": "^4.3.5",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.3",
+    "oxlint": "^1.97.0",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
   "lint-staged": {
-    "*.{ts,mjs,js,json,css,astro,yml}": "prettier --write"
+    "*.{ts,mjs,js,astro}": [
+      "oxlint --deny-warnings --no-error-on-unmatched-pattern",
+      "prettier --write"
+    ],
+    "*.{json,css,yml}": "prettier --write"
   }
 }
