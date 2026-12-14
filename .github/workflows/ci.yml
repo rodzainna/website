@@ -37,6 +37,9 @@ jobs:
 
       - run: pnpm format:check
 
+      # Oxlint's default rules only warn, so the script carries --deny-warnings.
+      - run: pnpm lint
+
       # `pnpm check` carries --minimumFailingSeverity hint, so this fails on
       # deprecation hints too, while they are still one-line fixes. Same script
       # as local development runs — CI shouldn't enforce a bar you can't
